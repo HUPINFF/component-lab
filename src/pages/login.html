@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 — 组件实验室</title>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🧪 组件实验室</a>
+      <div>
+        <a class="btn btn-outline-light btn-sm" href="/">首页</a>
+        <a class="btn btn-outline-light btn-sm ms-2" href="/manage.html">管理</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+
+        <div class="card shadow">
+          <div class="card-body p-4">
+
+            <!-- 切换标签 -->
+            <div class="d-flex mb-4">
+              <button class="btn flex-fill" id="tabLogin" style="border-bottom: 2px solid #667eea; font-weight: 600;">登录</button>
+              <button class="btn flex-fill" id="tabRegister" style="color: #999;">注册</button>
+            </div>
+
+            <!-- 错误提示 -->
+            <div id="errorMsg" class="alert alert-danger d-none"></div>
+
+            <!-- 登录表单 -->
+            <form id="loginForm">
+              <div class="mb-3">
+                <label class="form-label">用户名</label>
+                <input type="text" class="form-control" name="username" placeholder="请输入用户名" required autofocus>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">密码</label>
+                <input type="password" class="form-control" name="password" placeholder="请输入密码" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100" id="loginBtn">登 录</button>
+            </form>
+
+            <!-- 注册表单 -->
+            <form id="registerForm" class="d-none">
+              <div class="mb-3">
+                <label class="form-label">用户名</label>
+                <input type="text" class="form-control" name="username" placeholder="请输入用户名" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">显示名称</label>
+                <input type="text" class="form-control" name="name" placeholder="你的昵称（选填）">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">密码</label>
+                <input type="password" class="form-control" name="password" placeholder="请输入密码" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100" id="registerBtn">注 册</button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

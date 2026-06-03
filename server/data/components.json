@@ -3,12 +3,16 @@
     "id": 1,
     "name": "渐变按钮",
     "type": "按钮",
-    "difficulty": "简单",
+    "difficulty": "中等",
     "description": "带渐变背景和悬停动效的按钮组件",
     "code": "<button class=\"gradient-btn\">点击我</button>",
-    "tags": ["css", "动画", "按钮"],
+    "tags": [
+      "css",
+      "动画",
+      "按钮"
+    ],
     "createdAt": "2026-05-01",
-    "updatedAt": "2026-05-01"
+    "updatedAt": "2026-06-02"
   },
   {
     "id": 2,
@@ -17,7 +21,11 @@
     "difficulty": "简单",
     "description": "展示用户头像、名称和简介的信息卡片",
     "code": "<div class=\"user-card\">...</div>",
-    "tags": ["css", "布局", "卡片"],
+    "tags": [
+      "css",
+      "布局",
+      "卡片"
+    ],
     "createdAt": "2026-05-02",
     "updatedAt": "2026-05-02"
   },
@@ -28,7 +36,11 @@
     "difficulty": "中等",
     "description": "支持输入多个标签并渲染为标签样式的输入框",
     "code": "<div class=\"tag-input\">...</div>",
-    "tags": ["js", "表单", "交互"],
+    "tags": [
+      "js",
+      "表单",
+      "交互"
+    ],
     "createdAt": " ",
     "updatedAt": " "
   }

@@ -1,0 +1,23 @@
+// Less 变量
+@primary: #667eea;
+@secondary: #764ba2;
+@radius: 8px;
+
+.card {
+  background: white;
+  border-radius: @radius;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 20px;
+
+  .card-title {
+    font-size: 18px;
+    color: @primary;
+    margin-bottom: 10px;
+  }
+
+  .card-body {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}

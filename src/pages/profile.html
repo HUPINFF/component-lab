@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 — 组件实验室</title>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🧪 组件实验室</a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-light btn-sm" href="/">首页</a>
+        <a class="btn btn-outline-light btn-sm" href="/manage.html">管理</a>
+        <span class="text-light small" id="userBadge"></span>
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">注销</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h2 class="mb-4">个人中心</h2>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">加载中...</p>
+    </div>
+
+    <div id="profileContent" class="d-none">
+      <div class="row g-4">
+        <!-- 头像卡片 -->
+        <div class="col-md-4">
+          <div class="card shadow-sm text-center">
+            <div class="card-body py-4">
+              <div class="avatar-wrapper mb-3" style="cursor:pointer;" id="avatarWrapper">
+                <img id="avatarImg" src="" alt="头像"
+                  style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #667eea;"
+                  class="img-fluid">
+                <div class="mt-2 text-primary small">点击更换头像</div>
+              </div>
+              <input type="file" id="avatarInput" accept="image/*" hidden>
+            </div>
+          </div>
+        </div>
+
+        <!-- 信息卡片 -->
+        <div class="col-md-8">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <form id="profileForm">
+                <div class="mb-3">
+                  <label class="form-label">用户名</label>
+                  <input type="text" class="form-control" id="displayUsername" readonly disabled>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">昵称</label>
+                  <input type="text" class="form-control" name="name" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">保存修改</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

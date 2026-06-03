@@ -5,13 +5,35 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon server/index.js"
+    "dev": "nodemon server/index.js",
+    "dev:web": "webpack serve",
+    "build": "webpack"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "server/data/*.json"
+    ]
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "css-loader": "^7.1.4",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.7",
+    "less": "^4.6.4",
+    "less-loader": "^12.3.2",
+    "nodemon": "^3.1.14",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.106.2",
+    "webpack-cli": "^7.0.2",
+    "webpack-dev-server": "^5.2.4"
+  },
+  "dependencies": {
+    "axios": "^1.16.1",
+    "bootstrap": "^5.3.8",
+    "form-serialize": "^0.7.2",
+    "formidable": "^3.5.4"
   }
 }

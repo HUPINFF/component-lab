@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>组件管理 — 组件实验室</title>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🧪 组件实验室</a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-light btn-sm" href="/">首页</a>
+        <a class="btn btn-outline-light btn-sm" href="/profile.html">个人中心</a>
+        <span class="text-light small" id="userBadge"></span>
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">注销</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <!-- 标题栏 -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="mb-0">组件管理</h2>
+      <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#componentModal">+ 添加组件</button>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">加载中...</p>
+    </div>
+
+    <!-- 组件表格 -->
+    <div id="tableWrapper">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th style="width:60px">ID</th>
+            <th>名称</th>
+            <th style="width:100px">类型</th>
+            <th style="width:80px">难度</th>
+            <th style="width:180px">操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 新增/编辑弹框 -->
+  <div class="modal fade" id="componentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">添加组件</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="componentForm">
+            <input type="hidden" name="id">
+            <div class="mb-3">
+              <label class="form-label">名称</label>
+              <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">类型</label>
+              <select class="form-select" name="type" required>
+                <option value="">请选择</option>
+                <option value="按钮">按钮</option>
+                <option value="卡片">卡片</option>
+                <option value="表单">表单</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">难度</label>
+              <select class="form-select" name="difficulty" required>
+                <option value="">请选择</option>
+                <option value="简单">简单</option>
+                <option value="中等">中等</option>
+                <option value="困难">困难</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">描述</label>
+              <textarea class="form-control" name="description" rows="2"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">代码</label>
+              <textarea class="form-control" name="code" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">标签（逗号分隔）</label>
+              <input type="text" class="form-control" name="tags" placeholder="css, 动画, 按钮">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="saveBtn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认弹框 -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">确认删除</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">确定要删除这个组件吗？此操作不可撤销。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

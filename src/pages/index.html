@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>组件实验室</title>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🧪 组件实验室</a>
+      <div>
+        <a class="btn btn-outline-light btn-sm" href="/manage.html">管理</a>
+        <a class="btn btn-outline-light btn-sm ms-2" href="/profile.html">个人中心</a>
+        <a class="btn btn-outline-light btn-sm ms-2" href="/login.html">登录</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <!-- 标题 -->
+    <h2 class="mb-4">组件列表</h2>
+
+    <!-- 筛选按钮 -->
+    <div class="mb-4 d-flex gap-2" id="filterBar">
+      <button class="btn btn-primary btn-sm" data-type="all">全部</button>
+      <button class="btn btn-outline-primary btn-sm" data-type="按钮">按钮</button>
+      <button class="btn btn-outline-primary btn-sm" data-type="卡片">卡片</button>
+      <button class="btn btn-outline-primary btn-sm" data-type="表单">表单</button>
+    </div>
+
+    <!-- 组件卡片列表 -->
+    <div class="row g-4" id="componentList"></div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">加载中...</p>
+    </div>
+  </div>
+</body>
+
+</html>
