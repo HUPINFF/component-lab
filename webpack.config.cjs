@@ -1,11 +1,14 @@
 const path = require('path')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+
+const isProduction = process.env.NODE_ENV === 'production'
 
 module.exports = {
-  // 1️⃣ 模式：development（开发）| production（生产）
-  mode: 'development',
+  // 1️⃣ 模式：production 自动压缩代码 + tree-shaking
+  mode: isProduction ? 'production' : 'development',
 
-  // 2️⃣ 入口：从哪个文件开始打包（多页面用对象形式）
+  // 2️⃣ 入口
   entry: {
     index: './src/js/index.js',
     manage: './src/js/manage.js',
@@ -13,46 +16,55 @@ module.exports = {
     profile: './src/js/profile.js'
   },
 
-  // 3️⃣ 出口：打包后的文件放到哪里
+  // 3️⃣ 出口
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'js/[name].js',  // [name] 是 entry 的 key（index/manage/login）
-    clean: true  // 打包前清空 dist
+    filename: 'js/[name].[contenthash:8].js',  // contenthash：文件内容变了才生成新文件名
+    clean: true
   },
 
-  // 4️⃣ Loader：处理非 JS 文件
+  // 4️⃣ Loader
   module: {
     rules: [
       {
-        test: /\.css$/,          // 匹配 .css 文件
-        use: ['style-loader', 'css-loader']
-        // 执行顺序：从右到左
-        // css-loader：解析 CSS 中的 import/url
-        // style-loader：把 CSS 注入到 HTML 的 <style> 标签
+        test: /\.css$/,
+        use: [
+          isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
+          'css-loader'
+        ]
       },
       {
-        test: /\.less$/,         // 匹配 .less 文件
-        use: ['style-loader', 'css-loader', 'less-loader']
-        // less-loader：把 Less 编译成 CSS
+        test: /\.less$/,
+        use: [
+          isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
+          'css-loader',
+          'less-loader'
+        ]
       },
       {
-        test: /\.(png|jpg|gif|svg)$/,  // 匹配图片文件
-        type: 'asset',                  // Webpack 5 内置处理
+        test: /\.(png|jpg|gif|svg)$/,
+        type: 'asset',
         parser: {
           dataUrlCondition: {
-            maxSize: 8 * 1024  // 小于 8KB 转 base64 内嵌
+            maxSize: 8 * 1024
           }
         }
       }
     ]
   },
 
-  // 5️⃣ 插件：做 Loader 做不了的事
+  // 5️⃣ 插件
   plugins: [
+    // 生产环境：CSS 提取成独立文件（<link> 加载）
+    // 开发环境：style-loader（<style> 注入）
+    ...(isProduction ? [new MiniCssExtractPlugin({
+      filename: 'css/[name].[contenthash:8].css'
+    })] : []),
+
     new HtmlWebpackPlugin({
       template: './src/pages/index.html',
       filename: 'index.html',
-      chunks: ['index']      // 只注入 index.js
+      chunks: ['index']
     }),
     new HtmlWebpackPlugin({
       template: './src/pages/manage.html',
@@ -71,23 +83,35 @@ module.exports = {
     })
   ],
 
-  // 6️⃣ 解析别名：简化 import 路径
+  // 6️⃣ 解析别名
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src')  // 用 @ 代替 src
+      '@': path.resolve(__dirname, 'src')
     }
   },
 
-  // 7️⃣ source-map：报错时指向源码位置，而非打包后的代码
-  devtool: 'eval-source-map',
+  // 7️⃣ source-map：生产用轻量级，开发用详细版
+  devtool: isProduction ? 'source-map' : 'eval-source-map',
 
-  // 8️⃣ 开发服务器
+  // 8️⃣ 生产优化：提取公共依赖
+  optimization: {
+    splitChunks: {
+      cacheGroups: {
+        vendor: {
+          test: /[\\/]node_modules[\\/]/,  // 匹配 node_modules 里的包
+          name: 'vendor',                   // 提取到 vendor.js
+          chunks: 'all'                     // 所有入口都生效
+        }
+      }
+    }
+  },
+
+  // 9️⃣ 开发服务器
   devServer: {
     port: 3001,
     open: true,
     hot: true,
     watchFiles: ['src/pages/**/*.html'],
-    // 代理：将 /api 请求转发到后端服务器
     proxy: [
       {
         context: ['/api', '/uploads'],
